@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイクラ・タイプ診断</title>
+    <style>
+        /* 背景：緑のグラデーション */
+        body { 
+            text-align: center; 
+            font-family: 'Courier New', sans-serif; 
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #7cfc00, #228b22);
+            background-attachment: fixed;
+        }
+
+        /* 診断の箱：ゲームのメニュー風（半透明の黒） */
+        .container {
+            background: rgba(0, 0, 0, 0.8); 
+            color: white; 
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            border: 4px solid #ffffff; 
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+        }
+
+        h1 { color: #ffce00; text-shadow: 2px 2px #000; font-size: 22px; }
+        p { font-size: 14px; line-height: 1.6; }
+
+        /* ボタン：立体感のあるデザイン */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 4px solid #000;
+            border-bottom: 8px solid #000;
+            border-radius: 4px;
+            transition: 0.1s;
+        }
+        /* 押した時にボコッと沈む仕掛け */
+        .btn:active {
+            transform: translateY(4px);
+            border-bottom-width: 4px;
+        }
+        
+        .btn-start { background-color: #eb4d4b; color: white; }
+        .btn-yes { background-color: #6ab04c; color: white; }
+        .btn-no { background-color: #7ed6df; color: #333; }
+        .btn-retry { background-color: #95afc0; color: white; }
+        
+        #question-page, #result-page { display: none; }
+        #result-desc { font-size: 24px; font-weight: bold; color: #ffce00; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="start-page">
+        <h1>🎮 Minecraft<br>プレイスタイル診断</h1>
+        <p>5つの質問に答えて、君のタイプを暴き出すぞ！</p>
+        <button class="btn btn-start" onclick="start()">診断スタート！</button>
+    </div>
+
+    <div id="question-page">
+        <p id="q-number" style="color: #aaa;">第 1 問</p>
+        <h2 id="q-text">質問内容</h2>
+        <button class="btn btn-yes" onclick="answer(true)">はい</button>
+        <button class="btn btn-no" onclick="answer(false)">いいえ</button>
+    </div>
+
+    <div id="result-page">
+        <div id="result-title">鑑定結果...</div>
+        <div id="result-desc">タイプ名</div>
+        <button class="btn btn-retry" onclick="location.reload()">もう一度やる</button>
+    </div>
+</div>
+<script>
+    // 質問リスト（全9問に増やしました！）
+    const questions = [
+        { text: "アスレチックが得意だ", points: 2 },
+        { text: "クリエイティブモードをよく使う", points: 5 },
+        { text: "友達と一緒に遊ぶのが一番楽しい", points: 1 },
+        { text: "限定アイテムやスキンにはこだわりたい", points: 3 },
+        { text: "作業効率にはこだわりたい", points: 4 },
+        { text: "トラップなど、装置を作るのが好きだ", points: 4 },
+        { text: "自分の拠点（家）の見た目にこだわりたい", points: 5 },
+        { text: "洞窟探検に行くと、つい時間を忘れてしまう", points: 2 },
+        { text: "難しいボス戦や対人戦（PvP）ほど燃える！", points: 3 }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    // 診断スタート
+    function start() {
+        document.getElementById("start-page").style.display = "none";
+        document.getElementById("question-page").style.display = "block";
+        showQuestion();
+    }
+
+    // 質問を表示
+    function showQuestion() {
+        document.getElementById("q-number").innerText = "第 " + (currentQ + 1) + " 問 / 全 " + questions.length + " 問";
+        document.getElementById("q-text").innerText = questions[currentQ].text;
+    }
+
+    // 回答ボタンを押したとき
+    function answer(isYes) {
+        if (isYes) {
+            score += questions[currentQ].points;
+        }
+        currentQ++;
+
+        if (currentQ < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    // 結果を表示（点数のバランスを調整しました）
+    function showResult() {
+        document.getElementById("question-page").style.display = "none";
+        document.getElementById("result-page").style.display = "block";
+
+        let type = "";
+        if (score >= 22) {
+            type = "「伝説の神建築家」";
+        } else if (score >= 15) {
+            type = "「超効率！レッドストーン技師」";
+        } else if (score >= 8) {
+            type = "「最強のPvPプレイヤー」";
+        } else {
+            type = "「のんびり自由な冒険家」";
+        }
+        document.getElementById("result-desc").innerText = type;
+    }
+</script>
+
+</body>
+</html>
+
